@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vortex Core Hub</title>
+<style>
+  :root {
+    --bg: #0a0a12;
+    --bg2: #12121e;
+    --card: #161624;
+    --border: #262640;
+    --accent: #7c5cff;
+    --accent2: #00d4ff;
+    --text: #e8e8f5;
+    --muted: #8a8aa8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .glow {
+    position: fixed;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow.a { background: var(--accent); top: -200px; left: -150px; }
+  .glow.b { background: var(--accent2); bottom: -200px; right: -150px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 32px;
+    background: rgba(10,10,18,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-size: 20px; font-weight: 800;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.5px;
+  }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 14px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .discord-btn {
+    background: #5865F2; color: #fff !important;
+    padding: 8px 16px; border-radius: 8px;
+    font-weight: 600; font-size: 13px;
+  }
+
+  header {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 100px 24px 80px;
+  }
+  header h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+  }
+  header p {
+    color: var(--muted); font-size: 17px;
+    max-width: 560px; margin: 0 auto 32px;
+  }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    padding: 13px 26px; border-radius: 10px;
+    font-weight: 700; font-size: 14px;
+    text-decoration: none; cursor: pointer; border: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(124,92,255,0.4);
+  }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  section {
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto;
+    padding: 60px 24px;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 28px; font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    text-align: center; color: var(--muted);
+    font-size: 14px; margin-bottom: 40px;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .feature:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .feature .icon { font-size: 26px; margin-bottom: 12px; }
+  .feature h3 { font-size: 16px; margin-bottom: 8px; }
+  .feature p { color: var(--muted); font-size: 13px; }
+
+  .pricing {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+  .plan {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .plan:hover { transform: translateY(-6px); }
+  .plan.featured {
+    border-color: var(--accent);
+    box-shadow: 0 0 40px rgba(124,92,255,0.25);
+  }
+  .plan .badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: #fff; font-size: 11px; font-weight: 800;
+    padding: 4px 14px; border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  .plan h3 { font-size: 18px; margin-bottom: 4px; }
+  .plan .price {
+    font-size: 34px; font-weight: 900; margin: 14px 0;
+    color: var(--text);
+  }
+  .plan .price span { font-size: 14px; color: var(--muted); font-weight: 500; }
+  .plan ul { list-style: none; margin: 18px 0; }
+  .plan li {
+    color: var(--muted); font-size: 13px;
+    padding: 6px 0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .plan li::before { content: "✓"; color: var(--accent2); font-weight: 800; }
+  .plan .btn { width: 100%; text-align: center; display: block; }
+
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer a { color: var(--accent2); text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="glow a"></div>
+  <div class="glow b"></div>
+
+  <nav>
+    <div class="logo">Vortex Core Hub</div>
+    <div class="nav-links">
+      <a href="#features">Tính năng</a>
+      <a href="#pricing">Bảng giá</a>
+      <a href="https://discord.gg/CfKGGGySS" target="_blank" class="discord-btn">Discord</a>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Vortex Core Hub</h1>
+    <p>Nền tảng script hub mạnh mẽ, giao diện đẹp, cập nhật liên tục. Điều khiển mọi thứ bạn cần, không cần key.</p>
+    <div class="cta-row">
+      <a href="#pricing" class="btn btn-primary">Mua gói ngay</a>
+      <a href="https://discord.gg/CfKGGGySS" target="_blank" class="btn btn-outline">Tham gia Discord</a>
+    </div>
+  </header>
+
+  <section id="features">
+    <h2 class="section-title">Tính năng</h2>
+    <p class="section-sub">Mọi thứ bạn cần trong một hub duy nhất</p>
+    <div class="features">
+      <div class="feature">
+        <div class="icon">⚡</div>
+        <h3>Keyless</h3>
+        <p>Không cần key, vào là chạy. Không giới hạn thời gian.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🎮</div>
+        <h3>Control Ball</h3>
+        <p>Điều khiển bóng trong Blue Lock Rivals với lực đẩy tùy chỉnh.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🚀</div>
+        <h3>Speed Boost</h3>
+        <p>Tăng tốc độ di chuyển, tùy chỉnh WalkSpeed linh hoạt.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🎯</div>
+        <h3>Auto Get Ball</h3>
+        <p>Tự động teleport đến bóng khi bóng rảnh.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🛡️</div>
+        <h3>Anti-Cheat Safe</h3>
+        <p>Logic phía client, hạn chế tối đa phát hiện từ server.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🔄</div>
+        <h3>Cập nhật liên tục</h3>
+        <p>Script được cập nhật thường xuyên, theo kịp game.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2 class="section-title">Bảng giá</h2>
+    <p class="section-sub">Chọn gói phù hợp với bạn</p>
+    <div class="pricing">
+      <div class="plan">
+        <h3>Free</h3>
+        <div class="price">0đ<span>/tháng</span></div>
+        <ul>
+          <li>Control Ball cơ bản</li>
+          <li>Auto Get Ball</li>
+          <li>Speed Boost</li>
+          <li>Hỗ trợ qua Discord</li>
+        </ul>
+        <a href="https://discord.gg/CfKGGGySS" target="_blank" class="btn btn-outline">Dùng miễn phí</a>
+      </div>
+      <div class="plan featured">
+        <div class="badge">PHỔ BIẾN</div>
+        <h3>Premium</h3>
+        <div class="price">99.000đ<span>/tháng</span></div>
+        <ul>
+          <li>Tất cả tính năng Free</li>
+          <li>Ball Power không giới hạn</li>
+          <li>Auto Dribble</li>
+          <li>UI nâng cao</li>
+          <li>Ưu tiên cập nhật</li>
+          <li>Hỗ trợ riêng</li>
+        </ul>
+        <a href="https://discord.gg/CfKGGGySS" target="_blank" class="btn btn-primary">Mua ngay</a>
+      </div>
+      <div class="plan">
+        <h3>Lifetime</h3>
+        <div class="price">299.000đ<span>/vĩnh viễn</span></div>
+        <ul>
+          <li>Tất cả tính năng Premium</li>
+          <li>Không giới hạn thời gian</li>
+          <li>Script độc quyền</li>
+          <li>Hỗ trợ VIP</li>
+        </ul>
+        <a href="https://discord.gg/CfKGGGySS" target="_blank" class="btn btn-outline">Mua ngay</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Vortex Core Hub © 2026 — Liên hệ qua <a href="https://discord.gg/CfKGGGySS" target="_blank">Discord</a></p>
+  </footer>
+</body>
+</html>
